@@ -1,0 +1,53 @@
+{
+  "pydantic_demo": {
+    "urgency_string_3": {
+      "urgency": 3,
+      "type": "int"
+    },
+    "urgency_9": [
+      {
+        "field": "urgency",
+        "type": "less_than_equal",
+        "msg": "Input should be less than or equal to 5"
+      }
+    ],
+    "category_refund": [
+      {
+        "field": "category",
+        "type": "literal_error",
+        "msg": "Input should be 'billing', 'signal', 'plan_change', 'cancellation' or 'other'"
+      }
+    ]
+  },
+  "outcomes": {
+    "valid_first_attempt": 118,
+    "valid_after_one_retry": 28,
+    "valid_after_two_retries": 0,
+    "manual_review": 4,
+    "manual_review_ids": [
+      "T0018",
+      "T0059",
+      "T0104",
+      "T0141"
+    ]
+  },
+  "first_attempt_failures": {
+    "total": 32,
+    "invalid_json_prose": 12,
+    "schema_urgency": 6,
+    "schema_category": 10,
+    "unreadable_ticket": 4
+  },
+  "rate_limits_recovered": 23,
+  "valid_records": {
+    "n": 146,
+    "wants_refund_true": 31,
+    "null_subscriber_id": 75,
+    "category_counts": {
+      "cancellation": 19,
+      "billing": 51,
+      "signal": 48,
+      "plan_change": 28
+    }
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "kmeans_table": [
+    {
+      "K": 2,
+      "inertia": 3728.2,
+      "silhouette": 0.42
+    },
+    {
+      "K": 3,
+      "inertia": 2813.0,
+      "silhouette": 0.346
+    },
+    {
+      "K": 4,
+      "inertia": 2193.9,
+      "silhouette": 0.34
+    },
+    {
+      "K": 5,
+      "inertia": 1781.1,
+      "silhouette": 0.343
+    },
+    {
+      "K": 6,
+      "inertia": 1502.5,
+      "silhouette": 0.344
+    },
+    {
+      "K": 7,
+      "inertia": 1292.8,
+      "silhouette": 0.364
+    },
+    {
+      "K": 8,
+      "inertia": 1191.4,
+      "silhouette": 0.336
+    }
+  ],
+  "profile": [
+    {
+      "segment_id": 0,
+      "size": 593,
+      "tenure_months": 23.583,
+      "hours_watched_per_week": 7.077,
+      "monthly_recharge_inr": 301.325,
+      "churn_rate": 0.224,
+      "segment_name": "Budget Light Viewers",
+      "action": "Keep cost low: value packs, cheaper-plan nudges instead of losing them.",
+      "flag": ""
+    },
+    {
+      "segment_id": 1,
+      "size": 543,
+      "tenure_months": 34.162,
+      "hours_watched_per_week": 22.239,
+      "monthly_recharge_inr": 559.727,
+      "churn_rate": 0.134,
+      "segment_name": "Established Family Viewers",
+      "action": "Cross-sell add-on packs and HD upgrades; low-touch retention.",
+      "flag": ""
+    },
+    {
+      "segment_id": 2,
+      "size": 480,
+      "tenure_months": 34.202,
+      "hours_watched_per_week": 33.639,
+      "monthly_recharge_inr": 942.323,
+      "churn_rate": 0.106,
+      "segment_name": "Premium Bingers",
+      "action": "Protect with priority service, early HD/sports upgrades and loyalty perks.",
+      "flag": "Premium"
+    },
+    {
+      "segment_id": 3,
+      "size": 784,
+      "tenure_months": 6.316,
+      "hours_watched_per_week": 14.851,
+      "monthly_recharge_inr": 513.508,
+      "churn_rate": 0.328,
+      "segment_name": "New Joiners At-Risk",
+      "action": "Onboarding calls, auto-renew setup and early-tenure retention offers.",
+      "flag": "At-Risk"
+    }
+  ],
+  "new_subscriber": {
+    "scaled": [
+      -1.206,
+      -0.323,
+      -0.143
+    ],
+    "distances": {
+      "0 (Budget Light Viewers)": 1.708,
+      "1 (Established Family Viewers)": 2.094,
+      "2 (Premium Bingers)": 3.117,
+      "3 (New Joiners At-Risk)": 0.153
+    },
+    "nearest_by_hand": 3,
+    "nearest_name": "New Joiners At-Risk",
+    "kmeans_predict": 3,
+    "agree": true
+  },
+  "correlation_matrix": {
+    "hours_watched_per_week": {
+      "hours_watched_per_week": 1.0,
+      "hd_hours_per_week": 0.979,
+      "sports_hours_per_week": 0.947,
+      "channels_watched": 0.938
+    },
+    "hd_hours_per_week": {
+      "hours_watched_per_week": 0.979,
+      "hd_hours_per_week": 1.0,
+      "sports_hours_per_week": 0.927,
+      "channels_watched": 0.921
+    },
+    "sports_hours_per_week": {
+      "hours_watched_per_week": 0.947,
+      "hd_hours_per_week": 0.927,
+      "sports_hours_per_week": 1.0,
+      "channels_watched": 0.891
+    },
+    "channels_watched": {
+      "hours_watched_per_week": 0.938,
+      "hd_hours_per_week": 0.921,
+      "sports_hours_per_week": 0.891,
+      "channels_watched": 1.0
+    }
+  },
+  "corr_pairs": [
+    {
+      "pair": "hours_watched_per_week - hd_hours_per_week",
+      "r": 0.979
+    },
+    {
+      "pair": "hours_watched_per_week - sports_hours_per_week",
+      "r": 0.947
+    },
+    {
+      "pair": "hours_watched_per_week - channels_watched",
+      "r": 0.938
+    },
+    {
+      "pair": "hd_hours_per_week - sports_hours_per_week",
+      "r": 0.927
+    },
+    {
+      "pair": "hd_hours_per_week - channels_watched",
+      "r": 0.921
+    },
+    {
+      "pair": "sports_hours_per_week - channels_watched",
+      "r": 0.891
+    }
+  ],
+  "corr_pairs_above_0.9": [
+    {
+      "pair": "hours_watched_per_week - hd_hours_per_week",
+      "r": 0.979
+    },
+    {
+      "pair": "hours_watched_per_week - sports_hours_per_week",
+      "r": 0.947
+    },
+    {
+      "pair": "hours_watched_per_week - channels_watched",
+      "r": 0.938
+    },
+    {
+      "pair": "hd_hours_per_week - sports_hours_per_week",
+      "r": 0.927
+    },
+    {
+      "pair": "hd_hours_per_week - channels_watched",
+      "r": 0.921
+    }
+  ],
+  "spend_split": {
+    "train": 1508,
+    "test": 378
+  },
+  "spend_models": [
+    {
+      "model": "LinearRegression",
+      "best_alpha": null,
+      "cv_r2": 0.9941,
+      "test_r2": 0.993,
+      "test_mae": 20.16,
+      "test_rmse": 24.7
+    },
+    {
+      "model": "Ridge",
+      "best_alpha": 0.01,
+      "cv_r2": 0.9941,
+      "test_r2": 0.993,
+      "test_mae": 20.16,
+      "test_rmse": 24.7
+    },
+    {
+      "model": "Lasso",
+      "best_alpha": 0.1,
+      "cv_r2": 0.9941,
+      "test_r2": 0.993,
+      "test_mae": 20.11,
+      "test_rmse": 24.65
+    }
+  ],
+  "spend_coefficients": {
+    "LinearRegression": {
+      "monthly_recharge_inr": 269.902,
+      "tenure_months": 0.008,
+      "hours_watched_per_week": -5.194,
+      "hd_hours_per_week": 33.833,
+      "sports_hours_per_week": 25.16,
+      "channels_watched": 0.981,
+      "support_calls_90d": -1.026
+    },
+    "Ridge": {
+      "monthly_recharge_inr": 269.898,
+      "tenure_months": 0.008,
+      "hours_watched_per_week": -5.182,
+      "hd_hours_per_week": 33.826,
+      "sports_hours_per_week": 25.158,
+      "channels_watched": 0.981,
+      "support_calls_90d": -1.026
+    },
+    "Lasso": {
+      "monthly_recharge_inr": 269.6,
+      "tenure_months": 0.0,
+      "hours_watched_per_week": -0.0,
+      "hd_hours_per_week": 30.98,
+      "sports_hours_per_week": 23.867,
+      "channels_watched": 0.0,
+      "support_calls_90d": -0.931
+    }
+  },
+  "lasso_zero": [
+    "tenure_months",
+    "hours_watched_per_week",
+    "channels_watched"
+  ],
+  "stability": {
+    "LinearRegression": {
+      "coefs": [
+        -5.731,
+        -1.712,
+        -4.839,
+        -7.736,
+        -4.733
+      ],
+      "std_ddof0": 1.945,
+      "std_ddof1": 2.175
+    },
+    "Ridge(alpha=30)": {
+      "coefs": [
+        13.26,
+        15.554,
+        13.581,
+        13.024,
+        13.786
+      ],
+      "std_ddof0": 0.896,
+      "std_ddof1": 1.001
+    }
+  },
+  "priority": {
+    "sum_revenue_at_risk": 8716.53,
+    "n_churned": 12,
+    "rows": [
+      {
+        "subscriber_id": "TP00798",
+        "churn_probability": 0.8176,
+        "predicted_next_recharge_inr": 973.5548,
+        "revenue_at_risk_inr": 795.9951,
+        "segment_name": "Premium Bingers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP02346",
+        "churn_probability": 0.727,
+        "predicted_next_recharge_inr": 1012.0645,
+        "revenue_at_risk_inr": 735.7946,
+        "segment_name": "Premium Bingers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP02228",
+        "churn_probability": 0.5828,
+        "predicted_next_recharge_inr": 1194.0957,
+        "revenue_at_risk_inr": 695.8871,
+        "segment_name": "Premium Bingers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00923",
+        "churn_probability": 0.5319,
+        "predicted_next_recharge_inr": 1298.7585,
+        "revenue_at_risk_inr": 690.8124,
+        "segment_name": "Premium Bingers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00986",
+        "churn_probability": 0.7046,
+        "predicted_next_recharge_inr": 908.6574,
+        "revenue_at_risk_inr": 640.195,
+        "segment_name": "New Joiners At-Risk",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00453",
+        "churn_probability": 0.5758,
+        "predicted_next_recharge_inr": 1037.0718,
+        "revenue_at_risk_inr": 597.1519,
+        "segment_name": "New Joiners At-Risk",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00061",
+        "churn_probability": 0.6887,
+        "predicted_next_recharge_inr": 866.3872,
+        "revenue_at_risk_inr": 596.6685,
+        "segment_name": "New Joiners At-Risk",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP01620",
+        "churn_probability": 0.6533,
+        "predicted_next_recharge_inr": 893.3945,
+        "revenue_at_risk_inr": 583.6329,
+        "segment_name": "New Joiners At-Risk",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00188",
+        "churn_probability": 0.6572,
+        "predicted_next_recharge_inr": 784.0902,
+        "revenue_at_risk_inr": 515.3252,
+        "segment_name": "Established Family Viewers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP02317",
+        "churn_probability": 0.4429,
+        "predicted_next_recharge_inr": 1116.0448,
+        "revenue_at_risk_inr": 494.2714,
+        "segment_name": "Premium Bingers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP01548",
+        "churn_probability": 0.3662,
+        "predicted_next_recharge_inr": 1320.746,
+        "revenue_at_risk_inr": 483.7138,
+        "segment_name": "Premium Bingers",
+        "churned": 0
+      },
+      {
+        "subscriber_id": "TP01015",
+        "churn_probability": 0.4021,
+        "predicted_next_recharge_inr": 1195.1264,
+        "revenue_at_risk_inr": 480.604,
+        "segment_name": "Premium Bingers",
+        "churned": 0
+      },
+      {
+        "subscriber_id": "TP00834",
+        "churn_probability": 0.6513,
+        "predicted_next_recharge_inr": 726.8224,
+        "revenue_at_risk_inr": 473.372,
+        "segment_name": "New Joiners At-Risk",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00447",
+        "churn_probability": 0.4435,
+        "predicted_next_recharge_inr": 1059.2481,
+        "revenue_at_risk_inr": 469.7611,
+        "segment_name": "New Joiners At-Risk",
+        "churned": 0
+      },
+      {
+        "subscriber_id": "TP02113",
+        "churn_probability": 0.7454,
+        "predicted_next_recharge_inr": 621.5925,
+        "revenue_at_risk_inr": 463.3457,
+        "segment_name": "Established Family Viewers",
+        "churned": 1
+      }
+    ]
+  }
+}

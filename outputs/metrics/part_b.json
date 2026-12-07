@@ -1,0 +1,363 @@
+{
+  "class_balance": {
+    "churned": 514,
+    "n": 2400,
+    "pct": 21.42
+  },
+  "recency_missing": 76,
+  "split": {
+    "train": {
+      "rows": 1440,
+      "churners": 308
+    },
+    "validation": {
+      "rows": 480,
+      "churners": 103
+    },
+    "test": {
+      "rows": 480,
+      "churners": 103
+    }
+  },
+  "leakage": {
+    "with_leakage": {
+      "accuracy": 0.983,
+      "f1": 0.961
+    },
+    "without_leakage": {
+      "accuracy": 0.823,
+      "f1": 0.514
+    }
+  },
+  "preprocess": {
+    "n_output_columns": 31,
+    "learned_median_age": 38.0,
+    "scaler_mean_tenure_train": 22.65,
+    "full_data_mean_tenure": 22.46,
+    "missing_after_transform": 0
+  },
+  "baseline": {
+    "accuracy": 0.785,
+    "f1": 0.0
+  },
+  "logreg_default": {
+    "accuracy": 0.833,
+    "precision": 0.646,
+    "recall": 0.495,
+    "f1": 0.56
+  },
+  "tree_default": {
+    "train_accuracy": 1.0,
+    "val_f1": 0.459
+  },
+  "forest_default": {
+    "train_accuracy": 1.0,
+    "val_f1": 0.514
+  },
+  "depth_sweep": [
+    {
+      "max_depth": 1,
+      "train_accuracy": 0.815,
+      "val_f1": 0.434
+    },
+    {
+      "max_depth": 2,
+      "train_accuracy": 0.832,
+      "val_f1": 0.413
+    },
+    {
+      "max_depth": 3,
+      "train_accuracy": 0.839,
+      "val_f1": 0.408
+    },
+    {
+      "max_depth": 4,
+      "train_accuracy": 0.844,
+      "val_f1": 0.422
+    },
+    {
+      "max_depth": 5,
+      "train_accuracy": 0.863,
+      "val_f1": 0.529
+    },
+    {
+      "max_depth": 6,
+      "train_accuracy": 0.883,
+      "val_f1": 0.545
+    },
+    {
+      "max_depth": 7,
+      "train_accuracy": 0.908,
+      "val_f1": 0.488
+    },
+    {
+      "max_depth": 8,
+      "train_accuracy": 0.924,
+      "val_f1": 0.489
+    },
+    {
+      "max_depth": 9,
+      "train_accuracy": 0.944,
+      "val_f1": 0.468
+    },
+    {
+      "max_depth": 10,
+      "train_accuracy": 0.957,
+      "val_f1": 0.44
+    }
+  ],
+  "grid": {
+    "logreg": {
+      "best_params": {
+        "clf__C": 100
+      },
+      "cv_f1_mean": 0.507,
+      "cv_f1_std": 0.035,
+      "all_C": {
+        "0.01": 0.415,
+        "0.1": 0.5,
+        "1": 0.503,
+        "10": 0.505,
+        "100": 0.507
+      }
+    },
+    "forest": {
+      "best_params": {
+        "clf__max_depth": 8,
+        "clf__max_features": 5,
+        "clf__n_estimators": 100
+      },
+      "cv_f1_mean": 0.439,
+      "cv_f1_std": 0.061,
+      "n_combinations": 45,
+      "n_fits": 225
+    }
+  },
+  "thresholds": {
+    "random_forest": {
+      "best_threshold": 0.3,
+      "val_cost": 53100,
+      "curve": [
+        {
+          "threshold": 0.1,
+          "cost": 76800
+        },
+        {
+          "threshold": 0.15,
+          "cost": 63600
+        },
+        {
+          "threshold": 0.2,
+          "cost": 55800
+        },
+        {
+          "threshold": 0.25,
+          "cost": 54300
+        },
+        {
+          "threshold": 0.3,
+          "cost": 53100
+        },
+        {
+          "threshold": 0.35,
+          "cost": 58800
+        },
+        {
+          "threshold": 0.4,
+          "cost": 58200
+        },
+        {
+          "threshold": 0.45,
+          "cost": 66000
+        },
+        {
+          "threshold": 0.5,
+          "cost": 75600
+        },
+        {
+          "threshold": 0.55,
+          "cost": 89700
+        },
+        {
+          "threshold": 0.6,
+          "cost": 100500
+        },
+        {
+          "threshold": 0.65,
+          "cost": 107100
+        },
+        {
+          "threshold": 0.7,
+          "cost": 109200
+        },
+        {
+          "threshold": 0.75,
+          "cost": 118800
+        },
+        {
+          "threshold": 0.8,
+          "cost": 122400
+        },
+        {
+          "threshold": 0.85,
+          "cost": 122400
+        },
+        {
+          "threshold": 0.9,
+          "cost": 123600
+        }
+      ]
+    },
+    "logistic_regression": {
+      "best_threshold": 0.2,
+      "val_cost": 56400,
+      "curve": [
+        {
+          "threshold": 0.1,
+          "cost": 65400
+        },
+        {
+          "threshold": 0.15,
+          "cost": 61200
+        },
+        {
+          "threshold": 0.2,
+          "cost": 56400
+        },
+        {
+          "threshold": 0.25,
+          "cost": 60600
+        },
+        {
+          "threshold": 0.3,
+          "cost": 61500
+        },
+        {
+          "threshold": 0.35,
+          "cost": 62400
+        },
+        {
+          "threshold": 0.4,
+          "cost": 63900
+        },
+        {
+          "threshold": 0.45,
+          "cost": 66600
+        },
+        {
+          "threshold": 0.5,
+          "cost": 72300
+        },
+        {
+          "threshold": 0.55,
+          "cost": 75300
+        },
+        {
+          "threshold": 0.6,
+          "cost": 79500
+        },
+        {
+          "threshold": 0.65,
+          "cost": 80400
+        },
+        {
+          "threshold": 0.7,
+          "cost": 85800
+        },
+        {
+          "threshold": 0.75,
+          "cost": 88500
+        },
+        {
+          "threshold": 0.8,
+          "cost": 91800
+        },
+        {
+          "threshold": 0.85,
+          "cost": 98400
+        },
+        {
+          "threshold": 0.9,
+          "cost": 109200
+        }
+      ]
+    }
+  },
+  "selected_model": "random_forest",
+  "test": {
+    "random_forest": {
+      "threshold": 0.3,
+      "tn": 310,
+      "fp": 67,
+      "fn": 29,
+      "tp": 74,
+      "precision": 0.525,
+      "recall": 0.718,
+      "f1": 0.607,
+      "cost": 54900
+    },
+    "logistic_regression": {
+      "threshold": 0.2,
+      "tn": 275,
+      "fp": 102,
+      "fn": 17,
+      "tp": 86,
+      "precision": 0.457,
+      "recall": 0.835,
+      "f1": 0.591,
+      "cost": 51000
+    }
+  },
+  "reference_policies": {
+    "no_action": 123600,
+    "offer_everyone": 113100
+  },
+  "bars": {
+    "cost_le_60pct_no_action": true,
+    "recall_ge_0.55": true,
+    "f1_ge_0.50": true,
+    "cost_pct_of_no_action": 44.4
+  },
+  "rf_top5": {
+    "num__support_calls_90d": 0.196,
+    "num__recency_days": 0.091,
+    "num__tenure_months": 0.082,
+    "num__n_success_6m": 0.079,
+    "num__hd_hours_per_week": 0.067
+  },
+  "lr_coefficients": {
+    "cat__auto_renew_Yes": -1.324,
+    "cat__city_Kolkata": -0.568,
+    "cat__payment_mode_NetBanking": -0.528,
+    "num__tenure_months": -0.511,
+    "cat__payment_mode_UPI": -0.35,
+    "cat__plan_id_P06": -0.301,
+    "cat__city_Mumbai": -0.292,
+    "cat__plan_id_P01": -0.29,
+    "cat__city_Delhi": -0.267,
+    "num__monthly_recharge_inr": -0.223,
+    "num__n_success_6m": -0.218,
+    "cat__plan_id_P04": -0.211,
+    "cat__payment_mode_Cash": -0.204,
+    "cat__plan_id_P02": -0.151,
+    "num__hd_hours_per_week": -0.083,
+    "cat__plan_id_P05": -0.065,
+    "cat__city_Bengaluru": -0.059,
+    "num__sports_hours_per_week": -0.058,
+    "num__channels_watched": -0.044,
+    "num__hours_watched_per_week": -0.043,
+    "cat__plan_id_P03": -0.017,
+    "num__add_on_count": -0.017,
+    "cat__city_Pune": 0.001,
+    "num__age": 0.027,
+    "cat__payment_mode_Card": 0.047,
+    "cat__city_Chennai": 0.065,
+    "cat__city_Hyderabad": 0.085,
+    "num__n_failed_6m": 0.211,
+    "num__recency_days": 0.273,
+    "cat__auto_renew_No": 0.289,
+    "num__support_calls_90d": 1.075
+  },
+  "reload_identical": true,
+  "selected_threshold": 0.3
+}

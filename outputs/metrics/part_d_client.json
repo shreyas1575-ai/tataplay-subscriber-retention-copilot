@@ -1,0 +1,19 @@
+{
+  "no_auth_status": 401,
+  "wrong_url_status": 404,
+  "posts_for_errors": 1,
+  "length_demo": {
+    "finish_reason": "length",
+    "text": "I am"
+  },
+  "stateless": {
+    "alone": "I do not know your name.",
+    "with_history": "Your name is Asha."
+  },
+  "rate_limit_demo": {
+    "calls": 30,
+    "rate_limited_recovered": 3,
+    "posts": 33,
+    "mock_counter": 33
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "n_readable": 146,
+  "weak": {
+    "valid_labels": 0,
+    "correct": 0,
+    "accuracy_pct": 0.0,
+    "rate_limits_recovered": 18,
+    "example_output": "This looks like a cancellation ticket because the customer mentions cancel."
+  },
+  "zero_shot": {
+    "valid_labels": 146,
+    "correct": 123,
+    "accuracy_pct": 84.25,
+    "rate_limits_recovered": 18,
+    "example_output": "cancellation"
+  },
+  "few_shot": {
+    "valid_labels": 146,
+    "correct": 142,
+    "accuracy_pct": 97.26,
+    "rate_limits_recovered": 18,
+    "example_output": "cancellation"
+  },
+  "few_shot_wrong": [
+    {
+      "ticket_id": "T0041",
+      "text": "Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.",
+      "true_category": "plan_change",
+      "few_shot": "billing"
+    },
+    {
+      "ticket_id": "T0094",
+      "text": "I want to cancel my subscription because the picture keeps freezing.",
+      "true_category": "cancellation",
+      "few_shot": "signal"
+    },
+    {
+      "ticket_id": "T0110",
+      "text": "Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night.",
+      "true_category": "signal",
+      "few_shot": "cancellation"
+    },
+    {
+      "ticket_id": "T0136",
+      "text": "Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help.",
+      "true_category": "signal",
+      "few_shot": "cancellation"
+    }
+  ]
+}
